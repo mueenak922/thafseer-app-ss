@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Malayalam", "Amiri", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  --font-malayalam: "Noto Sans Malayalam", "Manjari", "Noto Sans", sans-serif;
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-brand-950: #022c22;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #030f0b;
+  background-image:
+    radial-gradient(circle at 15% -10%, rgba(16, 185, 129, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(217, 119, 6, 0.09), transparent 40%);
+  background-attachment: fixed;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+.font-malayalam {
+  font-family: var(--font-malayalam);
+}
+
+.arabic-verse {
+  font-family: var(--font-arabic);
+  line-height: 2.4;
+  direction: rtl;
+  text-align: right;
+  font-size: 1.6rem;
+}
+
+.arabic-tafsir {
+  font-family: var(--font-arabic);
+  line-height: 2.35;
+  direction: rtl;
+  text-align: justify;
+  font-size: 1.15rem;
+}
+
+.ml-text {
+  font-family: var(--font-malayalam);
+  line-height: 1.95;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.45);
+}
+
+.glass {
+  background: rgba(6, 40, 30, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.tafsir-card {
+  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+.tafsir-card:hover {
+  border-color: rgba(16, 185, 129, 0.32);
+  box-shadow: 0 18px 46px -24px rgba(16, 185, 129, 0.45);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -420px 0;
+  }
+  100% {
+    background-position: 420px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.045) 25%, rgba(255, 255, 255, 0.1) 37%, rgba(255, 255, 255, 0.045) 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+mark.hl {
+  background: rgba(251, 191, 36, 0.28);
+  color: #fde68a;
+  border-radius: 3px;
+  padding: 0 2px;
+}
